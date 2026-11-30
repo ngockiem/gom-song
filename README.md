@@ -9,6 +9,7 @@ Cloudflare Pages hoặc GitHub Pages.
 > cuộn tới form trong trang hoặc đóng modal xác nhận; không gửi dữ liệu đi đâu cả.
 
 Repo: <https://github.com/ngockiem/demo-lop-song.git>
+Live: <https://ngockiem.github.io/demo-lop-song/index.html>
 
 ## Các trang
 

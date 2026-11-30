@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lớp Gió">
+  <rect width="64" height="64" rx="14" fill="#293F78"/>
+  <path d="M19 21h21v13a10.5 10.5 0 0 1-21 0V21Z" fill="#F4E7D6"/>
+  <path d="M40 24.5h3.2a5.2 5.2 0 0 1 0 10.4H40" fill="none" stroke="#F4E7D6" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M15 49c5.2-1.7 10.4-1.7 15.6 0s10.4 1.7 17.4 0" fill="none" stroke="#C99B45" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

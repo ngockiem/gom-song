@@ -1,0 +1,34 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local environment / secrets (không bao giờ commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cert
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & caches
+*.log
+npm-debug.log*
+.cache/
+.parcel-cache/
+.wrangler/
+
+# Scratch files used while reviewing the site locally
+_preview-*.html
+_check-*.html

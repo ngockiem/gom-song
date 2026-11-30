@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lớp Gió — Về studio gốm độc lập tại Đà Nẵng</title>
+  <meta name="description" content="Câu chuyện của Lớp Gió: từ góc sân hai bàn xoay đến xưởng gốm An Thượng, đội ngũ hướng dẫn và địa chỉ ghé thăm tại Đà Nẵng.">
+  <meta name="theme-color" content="#F4E7D6">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mali:ital,wght@0,600;0,700;1,600;1,700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Lớp Gió">
+  <meta property="og:title" content="Lớp Gió — Về studio gốm độc lập tại Đà Nẵng">
+  <meta property="og:description" content="Gặp đội ngũ đứng lớp, đọc câu chuyện hình thành và tìm đường đến xưởng gốm Lớp Gió ở An Thượng, Đà Nẵng.">
+  <meta property="og:image" content="assets/images/og-lop-gio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface stoneware-surface antialiased selection:bg-primary selection:text-on-primary relative">
+  <!-- Inline SVG filters for gouache/dry-brush organic edges & fine art paper dust -->
+  <svg class="hidden" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="clay-rough" x="-8%" y="-12%" width="116%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="11" result="noise"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="brush-rough" x="-14%" y="-14%" width="128%" height="128%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="23" result="brushNoise"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="brushNoise" scale="6.8" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="clay-dust" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" result="dust"></feTurbulence>
+        <feColorMatrix type="saturate" values="0" in="dust"></feColorMatrix>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Subtle dusty art-paper grain overlay across entire page -->
+  <div class="fixed inset-0 pointer-events-none z-40 opacity-[0.075] mix-blend-multiply" aria-hidden="true">
+    <svg class="w-full h-full" preserveAspectRatio="none">
+      <rect width="100%" height="100%" filter="url(#clay-dust)"></rect>
+    </svg>
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Demo-site notice (shared by all pages) -->
+    <div class="demo-notice" role="note">
+      <div class="demo-notice-inner">
+        <img class="demo-notice-logo" src="assets/NK.svg" alt="NK làm web" width="42" height="20">
+        <p>Đây là trang web mẫu — nội dung không có thực và là sản phẩm của <strong>NK làm web</strong>.</p>
+      </div>
+    </div>
+
+    <!-- ==================================================================
+         Top navigation (desktop bar + mobile drawer)
+         ================================================================== -->
+    <header class="sticky top-0 z-30 bg-surface/95 stoneware-surface border-b border-outline-variant/50">
+      <div class="w-[92%] max-w-[1440px] mx-auto px-1 sm:px-4 py-3 md:py-3.5 flex items-center justify-between gap-3 md:gap-6">
+        <a href="index.html" class="flex items-center gap-2 md:gap-3 shrink-0 group" aria-label="Lớp Gió — về trang chủ">
+          <span class="inline-flex items-center gap-1.5 -rotate-2 origin-left">
+            <span class="font-brush text-primary tracking-tight inline-flex items-baseline gap-1">
+              <span class="inline-block text-[16px] md:text-[19px] translate-y-1">lớp</span>
+              <span class="inline-block text-[25px] md:text-[31px] -translate-y-0.5 rotate-2">Gió</span>
+            </span>
+            <svg class="w-4 h-4 md:w-5 md:h-5 text-primary transition-transform duration-state-change group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 8l7-2M4 13l9 0M4 18l7 2"></path>
+            </svg>
+          </span>
+          <span class="hidden sm:inline-block h-5 w-px bg-outline-variant" aria-hidden="true"></span>
+          <span class="hidden lg:inline-block font-label text-label-md text-on-surface-variant">studio trải nghiệm gốm độc lập</span>
+        </a>
+
+        <div class="flex items-center gap-[70px]">
+          <nav class="hidden md:flex items-center gap-8 translate-y-1.5" aria-label="Điều hướng chính">
+            <a href="index.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Trang chủ</a>
+            <a href="ve-lop-gio.html" aria-current="page" class="font-label text-label-lg text-primary">Về Lớp Gió</a>
+            <a href="lop-hoc.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">Lớp học</a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+          <div class="pottery-shelf-wrap header-booking-btn relative inline-block">
+            <svg class="pointer-events-none absolute -top-5 right-4 md:right-6 w-12 md:w-14 h-6 z-20 text-primary" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+              <g class="pottery-vase">
+                <path d="M12.5 4c2.8-.3 5.6-.3 8.4 0-.4 1.6 0 2.9 1.2 4.3 1.7 2 2 5.9 1 11.2-.2 1.2-.6 3.5-1.1 5.5H11.4c-.5-2-.9-4.3-1.1-5.5-1-5.3-.7-9.2 1-11.2 1.2-1.4 1.6-2.7 1.2-4.3z" fill="currentColor"></path>
+                <path d="M12.2 14.5c2.9.6 5.9.6 8.8 0" stroke="#FAF7F2" stroke-width="1.15" stroke-linecap="round" opacity="0.75"></path>
+              </g>
+              <g class="pottery-bowl">
+                <path d="M27.5 14.5c5.8-.3 11.6-.3 17.4 0-.4 5.1-3.3 8.9-6.9 10.5h-3.6c-3.6-1.6-6.5-5.4-6.9-10.5z" fill="currentColor"></path>
+                <path d="M30.4 17.8c3.8.5 7.8.5 11.6 0" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round" opacity="0.75"></path>
+              </g>
+            </svg>
+            <a href="lop-hoc.html#dat-lop" class="pottery-table-btn group relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-primary text-on-primary min-w-[148px] md:min-w-[160px] px-6 md:px-8 py-1.5 md:py-2 font-label text-label-sm md:text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-95">
+              <span>Đặt lớp</span>
+              <svg class="w-3.5 h-3.5 shrink-0 transition-transform duration-state-change group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10.2c4-.3 8-.2 11.8 0M11.2 5.4c1.6 1.7 3.1 3.3 4.6 4.8-1.5 1.4-3 3-4.6 4.6"></path>
+              </svg>
+            </a>
+          </div>
+
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-menu" id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant/70 bg-surface-container-low/80 text-primary">
+            <svg class="w-5 h-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M3.5 6h13M3.5 10h13M3.5 14h13"></path>
+            </svg>
+          </button>
+          </div>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="hidden md:hidden border-t border-outline-variant/40 bg-surface-container-low/90 px-4 py-3 flex-col gap-1" aria-label="Điều hướng di động">
+        <a href="index.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3">Trang chủ</a>
+        <a href="ve-lop-gio.html" aria-current="page" class="font-label text-label-lg text-primary py-2 border-l-2 border-primary pl-3">Về Lớp Gió</a>
+        <a href="lop-hoc.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-2 pl-3">Lớp học</a>
+      </nav>
+    </header>
+
+
+    <main class="flex-1">
+
+      <!-- 1. Page Intro & Story Hero -->
+      <section id="gioi-thieu" class="relative overflow-hidden scroll-mt-20 md:scroll-mt-24 pt-10 pb-10 md:pt-14 md:pb-12">
+        <!-- Background solid ceramic motifs (varied sizes) -->
+        <div class="hidden md:block absolute -left-8 top-12 pointer-events-none select-none text-primary/[0.06]" aria-hidden="true">
+          <svg class="w-28 h-32 -rotate-6" viewBox="0 0 64 72" fill="currentColor">
+            <path d="M22 8c6.6-.7 13.4-.7 20 0-1 3.6 0 6.8 2.6 10 4 4.8 4.8 14.2 2.4 27-.6 3.6-1.8 11-3.2 17H20.2c-1.4-6-2.6-13.4-3.2-17-2.4-12.8-1.6-22.2 2.4-27 2.6-3.2 3.6-6.4 2.6-10z"></path>
+          </svg>
+        </div>
+        <div class="hidden lg:block absolute right-12 top-6 pointer-events-none select-none text-secondary/[0.12]" aria-hidden="true">
+          <svg class="w-20 h-14 rotate-6" viewBox="0 0 64 40" fill="currentColor">
+            <path d="M6 10c17.3-.8 34.7-.8 52 0-1.2 13-9.8 22.8-20.8 26.8H26.8C15.8 32.8 7.2 23 6 10z"></path>
+          </svg>
+        </div>
+
+        <!-- Decorative hand-painted cobalt leaf sprig -->
+        <div class="hidden lg:block absolute -right-4 top-12 pointer-events-none select-none" aria-hidden="true">
+          <div class="animate-float-b">
+            <svg class="w-24 h-28 text-primary/65 brush-edge" viewBox="0 0 110 130" fill="none">
+              <path d="M88 114C76 84 62 52 36 22" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" opacity="0.82"></path>
+              <path d="M70 76C84 68 92 54 88 40C74 44 64 58 70 76Z" fill="currentColor" opacity="0.78"></path>
+              <path d="M56 54C40 54 26 46 20 34C34 30 48 38 56 54Z" fill="currentColor" opacity="0.74"></path>
+              <path d="M78 96C62 98 48 92 42 80C56 76 70 82 78 96Z" fill="currentColor" opacity="0.72"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="relative z-10 w-[92%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-7 flex flex-col items-start gap-3">
+            <div class="relative inline-flex flex-col items-start gap-1">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-brush font-bold text-[34px] sm:text-[40px] md:text-[56px] leading-tight tracking-tight text-primary text-balance -rotate-2 origin-left">
+                Về Lớp Gió
+              </h1>
+              <svg class="w-8 h-8 text-secondary absolute -top-1 -right-9 animate-float-a clay-edge" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                <path d="M7 13C10 10.5 13 8.5 16 7" stroke-width="2.3"></path>
+                <path d="M11 20C15 19 19.5 18 23 18.5" stroke-width="1.6"></path>
+                <path d="M9 27.5C12.5 28.5 15.5 29.5 18 30.5" stroke-width="2"></path>
+              </svg>
+              <svg class="w-40 h-3.5 text-secondary -rotate-1 clay-edge" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+                <path d="M3 9.5C46 3.5 112 2.5 176 7.5C150 9.5 88 10.5 3 9.5Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Lớp Gió là một studio gốm thủ công độc lập nép mình trong con hẻm nhiều nắng gió ở Đà Nẵng. Chúng mình mở ra không gian nhỏ này để bất kỳ ai cũng có thể gác lại nhịp vội thường ngày, tự tay nhào đất, vẽ men lam và mang về một món gốm mộc có hơi ấm của riêng mình.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-3 gap-3 items-stretch">
+            <div class="bg-surface-container-low/65 clay-card rounded-2xl p-3 md:p-4 border border-outline-variant/40 flex flex-col justify-between gap-1">
+              <span class="font-headline font-bold text-title-lg md:text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">2021</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Năm mở xưởng</span>
+            </div>
+            <div class="bg-surface-container-low/65 clay-card rounded-2xl p-3 md:p-4 border border-outline-variant/40 flex flex-col justify-between gap-1">
+              <span class="font-headline font-bold text-title-lg md:text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">4 lớp</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Lớp cuối tuần</span>
+            </div>
+            <div class="bg-surface-container-low/65 clay-card rounded-2xl p-3 md:p-4 border border-outline-variant/40 flex flex-col justify-between gap-1">
+              <span class="font-headline font-bold text-title-lg md:text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">1–2 món</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Gốm mang về</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Team Photo & Staff Introduction -->
+      <section id="doi-ngu" class="relative overflow-hidden scroll-mt-20 md:scroll-mt-24 pb-14 md:pb-16">
+        <div class="relative z-10 w-[92%] max-w-[1440px] mx-auto px-2 sm:px-4 flex flex-col gap-6">
+          <div class="bg-surface-container-low/60 clay-card rounded-2xl p-4 md:p-5 border border-outline-variant/45 flex flex-col gap-5">
+            <div class="aspect-[16/10] md:aspect-[16/9] w-full rounded-xl overflow-hidden bg-surface-container">
+              <img
+                src="assets/images/staff-1536.webp"
+                srcset="assets/images/staff-768.webp 768w, assets/images/staff-1536.webp 1536w"
+                sizes="(min-width: 1440px) 1330px, 92vw"
+                width="1536" height="1024"
+                alt="Đội ngũ hướng dẫn của Lớp Gió trong tạp dề linen, đứng ở khoảng sân nắng của xưởng gốm"
+                loading="lazy" decoding="async"
+                class="w-full h-full object-cover object-center">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start px-1 pb-1">
+              <div class="lg:col-span-5 flex flex-col gap-2">
+                <h2 class="font-headline font-extrabold text-headline-lg text-primary" data-design-text-token="headline-lg">Những người bạn đứng lớp</h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Đội ngũ Lớp Gió phần lớn là các bạn trẻ yêu đất và vẽ tay tại Đà Nẵng. Mỗi buổi học đều có người đồng hành sát bên để bạn yên tâm thử nghiệm, kể cả khi đây là lần đầu tiên bạn chạm vào bàn xoay.
+                </p>
+              </div>
+
+              <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+                <div class="h-full rounded-xl bg-surface-container-lowest/85 border border-outline-variant/40 p-3.5 flex flex-col gap-1">
+                  <span class="font-headline font-bold text-title-md text-on-surface" data-design-text-token="title-md">Lan Anh · Bàn xoay điện</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Hướng dẫn định tâm, kéo dáng cốc trà và giữ nhịp tay êm cho người mới.</span>
+                </div>
+                <div class="h-full rounded-xl bg-surface-container-lowest/85 border border-outline-variant/40 p-3.5 flex flex-col gap-1">
+                  <span class="font-headline font-bold text-title-md text-on-surface" data-design-text-token="title-md">Minh Thư · Vẽ men lam</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pha màu oxit xanh cobalt, gợi ý họa tiết hoa cỏ nhẹ nhàng trên phôi gốm.</span>
+                </div>
+                <div class="h-full rounded-xl bg-surface-container-lowest/85 border border-outline-variant/40 p-3.5 flex flex-col gap-1">
+                  <span class="font-headline font-bold text-title-md text-on-surface" data-design-text-token="title-md">Khánh Linh · Nặn tay tự do</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Đồng hành với các lớp tạo hình đĩa mép lượn, khay nhỏ và bình hoa mộc.</span>
+                </div>
+                <div class="h-full rounded-xl bg-surface-container-lowest/85 border border-outline-variant/40 p-3.5 flex flex-col gap-1">
+                  <span class="font-headline font-bold text-title-md text-on-surface" data-design-text-token="title-md">Quốc Bảo · Lò nung &amp; men</span>
+                  <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chăm chút từng mẻ phơi, tráng men trong và canh nhiệt lò 1200°C mỗi tuần.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. History / Formation Timeline -->
+      <section id="lich-su" class="relative overflow-hidden scroll-mt-20 md:scroll-mt-24 pb-14 md:pb-16">
+        <div class="hidden xl:block absolute -left-8 bottom-8 pointer-events-none select-none text-primary/[0.05]" aria-hidden="true">
+          <svg class="w-32 h-28 rotate-12" viewBox="0 0 64 56" fill="currentColor">
+            <path d="M12 10c10-.8 20-.8 30 0 .5 12-1 24-4.5 36H16.5C13 34 11.5 22 12 10z"></path>
+            <path d="M41.5 18c6.5-.5 10 2.5 9.5 8-.5 5-4 8-10.5 7.5" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"></path>
+          </svg>
+        </div>
+
+        <div class="relative z-10 w-[92%] max-w-[1440px] mx-auto px-2 sm:px-4 flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="inline-flex items-center gap-2.5">
+              <h2 class="font-headline font-extrabold text-headline-lg text-primary" data-design-text-token="headline-lg">Lịch sử hình thành</h2>
+              <svg class="w-6 h-6 text-secondary animate-float-a clay-edge" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 9.5C6.5 7.8 9 6.2 11.5 5" stroke-width="2.2"></path>
+                <path d="M6 14.5C9.2 13.8 12.2 13.4 15 13.6" stroke-width="1.6"></path>
+                <path d="M4.5 19.5C7 20.1 9.4 20.8 11.5 21.4" stroke-width="2"></path>
+              </svg>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Từ hai chiếc bàn xoay cũ sau hiên nhà đến một xưởng gốm mở cửa đón khách mỗi cuối tuần.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            <article class="h-full bg-surface-container-low/65 clay-card rounded-2xl p-5 border border-outline-variant/40 flex flex-col gap-2.5">
+              <span class="inline-flex self-start items-center rounded-full bg-surface-container-high/80 text-on-surface px-3 py-1 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2021 · Khởi đầu</span>
+              <h3 class="font-headline font-bold text-headline-md text-on-surface" data-design-text-token="headline-md">Góc sân hai bàn xoay</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Lớp Gió bắt đầu từ niềm vui tụ tập bạn bè nặn cốc trà vào chiều Chủ Nhật, vừa làm vừa tự pha thử những mẻ men lam đầu tiên.
+              </p>
+            </article>
+
+            <article class="h-full bg-surface-container-low/65 clay-card rounded-2xl p-5 border border-outline-variant/40 flex flex-col gap-2.5">
+              <span class="inline-flex self-start items-center rounded-full bg-surface-container-high/80 text-on-surface px-3 py-1 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2023 · Dựng xưởng</span>
+              <h3 class="font-headline font-bold text-headline-md text-on-surface" data-design-text-token="headline-md">Dựng xưởng An Thượng</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">
+                Chúng mình dọn về khu An Thượng gần biển, dựng thêm kệ phơi gỗ mộc và lò nung 1200°C để học viên tự theo dõi trọn vẹn một mẻ gốm ra lò.
+              </p>
+            </article>
+
+            <article class="h-full bg-surface-container-low/65 clay-card rounded-2xl p-5 border border-outline-variant/40 flex flex-col gap-2.5">
+              <span class="inline-flex self-start items-center rounded-full bg-surface-container-high/80 text-on-surface px-3 py-1 font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Hiện tại · Kết nối</span>
+              <h3 class="font-headline font-bold text-headline-md text-on-surface" data-design-text-token="headline-md">Điểm hẹn gốm cuối tuần</h3>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Mỗi tuần Lớp Gió đón các nhóm nhỏ 4–8 bạn đến thư giãn, tặng nhau buổi học làm gốm và giữ lại những chiếc cốc có dấu tay riêng.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Aspirations / Mission (Organic Deep Navy Wave Band) -->
+      <section id="mong-muon" class="relative z-20 overflow-hidden scroll-mt-20 md:scroll-mt-24">
+        <div class="w-full overflow-hidden -mb-px">
+          <svg class="w-[200%] h-16 md:h-24 block animate-wave-rtl-slow" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+            <g id="about-top-wave-tile">
+              <path d="M0 54C180 20 360 90 600 68C840 46 1020 14 1240 36C1340 46 1390 64 1440 54V120H0V54Z" class="fill-primary" opacity="0.32">
+                <animate attributeName="d" dur="28s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="M0 54C180 20 360 90 600 68C840 46 1020 14 1240 36C1340 46 1390 64 1440 54V120H0V54Z;M0 54C180 32 380 82 620 60C860 38 1040 24 1260 44C1350 52 1395 62 1440 54V120H0V54Z;M0 54C180 20 360 90 600 68C840 46 1020 14 1240 36C1340 46 1390 64 1440 54V120H0V54Z"></animate>
+              </path>
+              <path d="M0 64C180 30 360 98 600 76C840 54 1020 22 1240 44C1340 54 1390 72 1440 64V120H0V64Z" class="fill-primary">
+                <animate attributeName="d" dur="24s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="M0 64C180 30 360 98 600 76C840 54 1020 22 1240 44C1340 54 1390 72 1440 64V120H0V64Z;M0 64C180 42 380 90 620 68C860 46 1040 32 1260 52C1350 60 1395 70 1440 64V120H0V64Z;M0 64C180 30 360 98 600 76C840 54 1020 22 1240 44C1340 54 1390 72 1440 64V120H0V64Z"></animate>
+              </path>
+            </g>
+            <use href="#about-top-wave-tile" x="1440"></use>
+          </svg>
+        </div>
+
+        <div class="bg-primary text-on-primary pt-8 pb-9 relative z-10 overflow-hidden">
+          <!-- Background solid ceramic motifs inside navy band -->
+          <div class="hidden lg:block absolute left-10 -bottom-4 pointer-events-none select-none text-on-primary/[0.06]" aria-hidden="true">
+            <svg class="w-24 h-20 -rotate-12" viewBox="0 0 64 40" fill="currentColor">
+              <path d="M6 10c17.3-.8 34.7-.8 52 0-1.2 13-9.8 22.8-20.8 26.8H26.8C15.8 32.8 7.2 23 6 10z"></path>
+            </svg>
+          </div>
+          <div class="hidden lg:block absolute right-8 -top-3 pointer-events-none select-none text-on-primary/[0.06]" aria-hidden="true">
+            <svg class="w-28 h-32 rotate-12" viewBox="0 0 64 72" fill="currentColor">
+              <path d="M22 8c6.6-.7 13.4-.7 20 0-1 3.6 0 6.8 2.6 10 4 4.8 4.8 14.2 2.4 27-.6 3.6-1.8 11-3.2 17H20.2c-1.4-6-2.6-13.4-3.2-17-2.4-12.8-1.6-22.2 2.4-27 2.6-3.2 3.6-6.4 2.6-10z"></path>
+            </svg>
+          </div>
+
+          <div class="relative z-10 w-[92%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+            <div class="lg:col-span-4 flex flex-col items-start">
+              <h2 class="font-brush font-bold text-[30px] sm:text-[34px] md:text-[46px] text-on-primary leading-tight -rotate-2 origin-left" data-design-text-token="display-md">Lớp Gió<br>hi vọng</h2>
+              <svg class="w-40 h-3.5 text-secondary mt-1.5 ml-2 -rotate-1 clay-edge animate-float-b" viewBox="0 0 150 14" fill="none" aria-hidden="true">
+                <path d="M2 9.5C44 3 98 2.5 147 7.5C122 9.5 64 10.5 2 9.5Z" fill="currentColor"></path>
+              </svg>
+            </div>
+
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+              <div class="craft-icon-wrap flex flex-col items-start gap-2.5 cursor-default">
+                <svg class="w-11 h-11 text-on-primary clay-edge" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.2 21.1c7.2-.4 14.4-.3 21.6.1-.2 6.4-4.9 10.8-10.8 10.8-6 0-10.7-4.5-10.8-10.9z"></path>
+                  <path class="icon-spark" d="M16 12c0-2 1.2-3 1.2-4.5M21 12c0-2 1.2-3 1.2-4.5M26 12c0-2 1.2-3 1.2-4.5"></path>
+                </svg>
+                <h3 class="font-headline font-bold text-title-lg text-on-primary" data-design-text-token="title-lg">Chữa lành &amp; thư giãn</h3>
+                <p class="font-body text-body-md text-on-primary/80 text-pretty" data-design-text-token="body-md">
+                  Chạm tay vào đất mát để tâm trí dịu lại, tạm rời màn hình và tìm thấy sự bình yên nhẹ nhàng cuối tuần.
+                </p>
+              </div>
+
+              <div class="craft-icon-wrap flex flex-col items-start gap-2.5 cursor-default">
+                <svg class="w-11 h-11 text-on-primary clay-edge" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 10.2c4.5-.5 9.1-.4 13.6.1l-1.4 4.8c3.9 3.6 5.3 8.6 3.8 15.8-5.9.7-12.3.6-18.5-.2-1.4-7.3.1-12.3 3.9-15.6l-1.4-4.9z"></path>
+                  <path class="icon-spark" d="M14.2 21.2c3.5 1.7 8.4 1.6 11.7-.1"></path>
+                </svg>
+                <h3 class="font-headline font-bold text-title-lg text-on-primary" data-design-text-token="title-lg">Làm gốm thủ công</h3>
+                <p class="font-body text-body-md text-on-primary/80 text-pretty" data-design-text-token="body-md">
+                  Tự tay nhào đất, xoay bàn và vẽ từng nét cọ mộc mạc để tạo ra món đồ mang dấu ấn riêng của bạn.
+                </p>
+              </div>
+
+              <div class="craft-icon-wrap flex flex-col items-start gap-2.5 cursor-default">
+                <svg class="w-11 h-11 text-on-primary clay-edge" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.5 28.5c2.2-6.5 6.8-12.5 14.5-17.5 2.5-1.6 5-1.2 6.2.4 1.2 1.6.8 4.1-1.3 6.2-5.4 5.4-11.5 9.2-19.4 10.9z"></path>
+                  <path class="icon-spark" d="M15 24l6-6"></path>
+                </svg>
+                <h3 class="font-headline font-bold text-title-lg text-on-primary" data-design-text-token="title-lg">Gìn giữ nghề gốm</h3>
+                <p class="font-body text-body-md text-on-primary/80 text-pretty" data-design-text-token="body-md">
+                  Gìn giữ nét đẹp nặn tay, vẽ men lam và nung lò thủ công để nghề gốm mộc vẫn sống gần gũi mỗi ngày.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full overflow-hidden -mt-px">
+          <svg class="w-[200%] h-16 md:h-24 block animate-wave-rtl-slow" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
+            <g id="about-bottom-wave-tile">
+              <path d="M0 64C180 94 360 28 600 48C840 68 1020 104 1240 82C1340 72 1390 54 1440 64V0H0V64Z" class="fill-primary" opacity="0.32">
+                <animate attributeName="d" dur="28s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="M0 64C180 94 360 28 600 48C840 68 1020 104 1240 82C1340 72 1390 54 1440 64V0H0V64Z;M0 64C180 82 380 38 620 56C860 74 1040 94 1260 74C1350 66 1395 56 1440 64V0H0V64Z;M0 64C180 94 360 28 600 48C840 68 1020 104 1240 82C1340 72 1390 54 1440 64V0H0V64Z"></animate>
+              </path>
+              <path d="M0 54C180 84 360 18 600 38C840 58 1020 94 1240 72C1340 62 1390 44 1440 54V0H0V54Z" class="fill-primary">
+                <animate attributeName="d" dur="24s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="M0 54C180 84 360 18 600 38C840 58 1020 94 1240 72C1340 62 1390 44 1440 54V0H0V54Z;M0 54C180 72 380 28 620 46C860 64 1040 84 1260 64C1350 56 1395 46 1440 54V0H0V54Z;M0 54C180 84 360 18 600 38C840 58 1020 94 1240 72C1340 62 1390 44 1440 54V0H0V54Z"></animate>
+              </path>
+            </g>
+            <use href="#about-bottom-wave-tile" x="1440"></use>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 5. Studio Gallery (Left) & Local Map Visual (Right) -->
+      <section id="vi-tri" class="relative overflow-hidden scroll-mt-20 md:scroll-mt-24 pt-10 pb-24 md:pb-32">
+        <!-- Background solid ceramic motifs -->
+        <div class="hidden lg:block absolute left-10 top-8 pointer-events-none select-none text-secondary/[0.11]" aria-hidden="true">
+          <svg class="w-16 h-12 -rotate-12" viewBox="0 0 64 40" fill="currentColor">
+            <path d="M6 10c17.3-.8 34.7-.8 52 0-1.2 13-9.8 22.8-20.8 26.8H26.8C15.8 32.8 7.2 23 6 10z"></path>
+          </svg>
+        </div>
+        <div class="hidden xl:block absolute -right-8 bottom-20 pointer-events-none select-none text-primary/[0.055]" aria-hidden="true">
+          <svg class="w-28 h-32 rotate-6" viewBox="0 0 64 72" fill="currentColor">
+            <path d="M22 8c6.6-.7 13.4-.7 20 0-1 3.6 0 6.8 2.6 10 4 4.8 4.8 14.2 2.4 27-.6 3.6-1.8 11-3.2 17H20.2c-1.4-6-2.6-13.4-3.2-17-2.4-12.8-1.6-22.2 2.4-27 2.6-3.2 3.6-6.4 2.6-10z"></path>
+          </svg>
+        </div>
+
+        <div class="relative z-10 w-[92%] max-w-[1440px] mx-auto px-2 sm:px-4 flex flex-col gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div class="relative inline-flex flex-col items-start gap-1">
+              <h2 class="font-brush font-bold text-[30px] sm:text-[34px] md:text-[46px] leading-tight tracking-tight text-primary -rotate-2 origin-left" data-design-text-token="display-md">
+                Ghé xưởng Lớp Gió
+              </h2>
+              <svg class="w-40 h-3.5 text-secondary -rotate-1 clay-edge" viewBox="0 0 180 14" fill="none" aria-hidden="true">
+                <path d="M3 9.5C46 3.5 112 2.5 176 7.5C150 9.5 88 10.5 3 9.5Z" fill="currentColor"></path>
+              </svg>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Xưởng nằm trong con ngõ yên tĩnh khu An Thượng, cách biển Mỹ Khê vài phút đi bộ.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Left Column: Gallery matching Landing aesthetic -->
+            <div class="lg:col-span-7 grid grid-cols-2 gap-4 items-stretch">
+              <div class="bg-surface-container-low/55 clay-card rounded-2xl p-2.5 border border-outline-variant/40">
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface-container">
+                  <img src="assets/images/ft-gallery02.jpg" alt="Bảng hiệu Lớp Gió trước hiên xưởng gốm" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="bg-surface-container-low/55 clay-card rounded-2xl p-2.5 border border-outline-variant/40">
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface-container">
+                  <img src="assets/images/ft-gallery04.jpg" alt="Không gian bàn xoay và cửa sổ gỗ đón nắng sáng" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="bg-surface-container-low/55 clay-card rounded-2xl p-2.5 border border-outline-variant/40">
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface-container">
+                  <img src="assets/images/ft-gallery01.jpg" alt="Kệ gỗ trưng bày cốc bát gốm mộc chờ nung" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="bg-surface-container-low/55 clay-card rounded-2xl p-2.5 border border-outline-variant/40">
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-surface-container">
+                  <img src="assets/images/ft-gallery03.jpg" alt="Những chiếc cốc men lam vẽ tay tại Lớp Gió" class="w-full h-full object-cover">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Address, Hours & Map Image Card -->
+            <div class="lg:col-span-5 bg-surface-container-low/60 clay-card rounded-2xl p-5 border border-outline-variant/40 flex flex-col gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-primary shrink-0 mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.1 17c1.8-1.7 5.3-5 5.4-8.8.1-3.1-2.4-5.4-5.4-5.4-3.1 0-5.5 2.4-5.4 5.5.1 3.7 3.6 7 5.4 8.7z"></path>
+                    <path d="M10 6.5c1 0 1.8.8 1.8 1.7 0 1-.8 1.8-1.8 1.8-1 0-1.7-.8-1.7-1.8 0-.9.7-1.7 1.7-1.7z"></path>
+                  </svg>
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-headline font-bold text-title-md text-on-surface" data-design-text-token="title-md">42 An Thượng 18, Ngũ Hành Sơn, Đà Nẵng</span>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Thứ 3 – Chủ Nhật · 09:00 – 18:30</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative w-full flex-1 min-h-[260px] rounded-xl overflow-hidden border border-outline-variant/50 bg-surface-container group">
+                <img src="assets/images/map.jpg" alt="Bản đồ vị trí xưởng gốm Lớp Gió tại 42 An Thượng 18, Ngũ Hành Sơn, Đà Nẵng" class="w-full h-full min-h-[260px] object-cover transition-transform duration-surface-enter group-hover:scale-[1.02]">
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-xl bg-surface-container-lowest/95 border border-outline-variant/60 px-3.5 py-2.5 shadow-sm">
+                  <div class="flex flex-col">
+                    <span class="font-headline font-bold text-label-lg text-primary" data-design-text-token="label-lg">Xưởng gốm Lớp Gió</span>
+                    <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cách biển Mỹ Khê 3 phút đi bộ</span>
+                  </div>
+                  <button type="button" onclick="toggleDirectionsPanel()" class="shrink-0 inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary hover:bg-primary hover:text-on-primary px-3 py-1.5 font-label text-label-sm transition-colors duration-state-change">
+                    <span data-design-text-token="label-sm">Xem đường đi</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="directions-panel" class="hidden rounded-xl bg-surface-container-lowest/90 border border-outline-variant/50 p-3.5 flex-col gap-1">
+                <span class="font-headline font-bold text-label-lg text-primary" data-design-text-token="label-lg">Hướng dẫn rẽ vào ngõ</span>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Từ đường Võ Nguyên Giáp rẽ vào An Thượng 18 khoảng 120m, nhìn bên tay phải thấy bảng gỗ xanh Lớp Gió.</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 pt-2">
+                <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Có chỗ gửi xe máy trước ngõ</span>
+                <div class="pottery-shelf-wrap relative inline-block mt-2">
+                  <svg class="pointer-events-none absolute -top-[21px] right-4 w-14 h-6 z-20 text-primary" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+                    <g class="pottery-vase">
+                      <path d="M12.5 4c2.8-.3 5.6-.3 8.4 0-.4 1.6 0 2.9 1.2 4.3 1.7 2 2 5.9 1 11.2-.2 1.2-.6 3.5-1.1 5.5H11.4c-.5-2-.9-4.3-1.1-5.5-1-5.3-.7-9.2 1-11.2 1.2-1.4 1.6-2.7 1.2-4.3z" fill="currentColor"></path>
+                      <path d="M12.2 14.5c2.9.6 5.9.6 8.8 0" stroke="#FAF7F2" stroke-width="1.15" stroke-linecap="round" opacity="0.75"></path>
+                    </g>
+                    <g class="pottery-bowl">
+                      <path d="M27.5 14.5c5.8-.3 11.6-.3 17.4 0-.4 5.1-3.3 8.9-6.9 10.5h-3.6c-3.6-1.6-6.5-5.4-6.9-10.5z" fill="currentColor"></path>
+                      <path d="M30.4 17.8c3.8.5 7.8.5 11.6 0" stroke="#FAF7F2" stroke-width="1.1" stroke-linecap="round" opacity="0.75"></path>
+                    </g>
+                  </svg>
+                  <a href="lop-hoc.html#dat-lop" class="pottery-table-btn group relative inline-flex items-center justify-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95">
+                    <span data-design-text-token="label-lg">Đặt lớp ngay</span>
+                    <svg class="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 10.2c4-.3 8-.2 11.8 0M11.2 5.4c1.6 1.7 3.1 3.3 4.6 4.8-1.5 1.4-3 3-4.6 4.6"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Organic Deep Navy Footer (Shell parity with LopGioLanding.html & LopGioCurriculum.html) -->
+    <footer class="relative -mt-16 md:-mt-24 z-10 overflow-hidden">
+      <div class="w-full overflow-hidden -mb-4">
+        <svg class="w-[200%] h-20 md:h-28 block brush-edge animate-wave-rtl-slow" viewBox="0 0 2880 124" preserveAspectRatio="none" aria-hidden="true">
+          <g id="footer-wave-tile">
+            <path d="M0 50C120 28 290 88 530 70C770 52 930 8 1150 30C1270 42 1320 72 1440 50V124H0V50Z" class="fill-primary" opacity="0.35">
+              <animate attributeName="d" dur="28s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="M0 50C120 28 290 88 530 70C770 52 930 8 1150 30C1270 42 1320 72 1440 50V124H0V50Z;M0 50C120 28 310 80 550 64C790 48 950 16 1170 36C1280 46 1320 72 1440 50V124H0V50Z;M0 50C120 28 290 88 530 70C770 52 930 8 1150 30C1270 42 1320 72 1440 50V124H0V50Z"></animate>
+            </path>
+            <path d="M0 58C120 36 280 96 520 78C760 60 920 16 1140 38C1260 50 1320 80 1440 58V124H0V58Z" class="fill-primary">
+              <animate attributeName="d" dur="24s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" values="M0 58C120 36 280 96 520 78C760 60 920 16 1140 38C1260 50 1320 80 1440 58V124H0V58Z;M0 58C120 36 300 88 540 72C780 56 940 24 1160 44C1270 54 1320 80 1440 58V124H0V58Z;M0 58C120 36 280 96 520 78C760 60 920 16 1140 38C1260 50 1320 80 1440 58V124H0V58Z"></animate>
+            </path>
+          </g>
+          <use href="#footer-wave-tile" x="1440"></use>
+        </svg>
+      </div>
+
+      <div class="bg-primary text-on-primary pt-10 pb-12 relative z-10">
+        <div class="w-[92%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+          <div class="col-span-2 lg:col-span-4 flex flex-col gap-2">
+            <div class="inline-flex items-center gap-1.5 -rotate-2 origin-left">
+              <span class="font-brush font-bold text-on-primary inline-flex items-baseline gap-1.5">
+                <span class="inline-block text-[20px] md:text-[22px] translate-y-1">lớp</span>
+                <span class="inline-block text-[32px] md:text-[36px] -translate-y-0.5 rotate-2">Gió</span>
+              </span>
+              <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 8.2c2.4-.7 4.8-1.4 7.1-2M4 13.1c3-.1 6 0 9 .1M4 18c2.4.6 4.7 1.3 7 2"></path>
+              </svg>
+            </div>
+            <p class="font-body text-body-md text-on-primary/80" data-design-text-token="body-md">studio trải nghiệm gốm độc lập</p>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col gap-2.5 lg:border-l lg:border-on-primary/20 lg:pl-6">
+            <h3 class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Khám phá</h3>
+            <a href="index.html" class="font-body text-body-md text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-md">Trang chủ</a>
+            <a href="lop-hoc.html" class="font-body text-body-md text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-md">Lớp học</a>
+            <a href="ve-lop-gio.html" class="font-body text-body-md text-on-primary/80 hover:text-on-primary transition-colors" data-design-text-token="body-md">Về Lớp Gió</a>
+          </div>
+
+          <div class="lg:col-span-2 flex flex-col gap-2.5">
+            <h3 class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Liên hệ</h3>
+            <div class="inline-flex items-start gap-1.5 font-body text-body-md text-on-primary/85">
+              <svg class="w-4 h-4 shrink-0 mt-0.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.1 17c1.8-1.7 5.3-5 5.4-8.8.1-3.1-2.4-5.4-5.4-5.4-3.1 0-5.5 2.4-5.4 5.5.1 3.7 3.6 7 5.4 8.7z"></path>
+                <path d="M10 6.5c1 0 1.8.8 1.8 1.7 0 1-.8 1.8-1.8 1.8-1 0-1.7-.8-1.7-1.8 0-.9.7-1.7 1.7-1.7z"></path>
+              </svg>
+              <span data-design-text-token="body-md">42 An Thượng 18<br>Ngũ Hành Sơn, Đà Nẵng</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-col items-start lg:items-end gap-5">
+            <div class="pottery-shelf-wrap relative inline-block mt-3">
+              <!-- Solid ceramic vase & tea bowl resting on top of the button like a tabletop -->
+              <svg class="pointer-events-none absolute -top-[21px] right-5 w-14 h-6 z-20 text-surface" viewBox="0 0 56 26" fill="none" aria-hidden="true">
+                <g class="pottery-vase">
+                  <path d="M12.5 4c2.8-.3 5.6-.3 8.4 0-.4 1.6 0 2.9 1.2 4.3 1.7 2 2 5.9 1 11.2-.2 1.2-.6 3.5-1.1 5.5H11.4c-.5-2-.9-4.3-1.1-5.5-1-5.3-.7-9.2 1-11.2 1.2-1.4 1.6-2.7 1.2-4.3z" fill="currentColor"></path>
+                  <path d="M12.2 14.5c2.9.6 5.9.6 8.8 0" stroke="#293F78" stroke-width="1.15" stroke-linecap="round" opacity="0.55"></path>
+                </g>
+                <g class="pottery-bowl">
+                  <path d="M27.5 14.5c5.8-.3 11.6-.3 17.4 0-.4 5.1-3.3 8.9-6.9 10.5h-3.6c-3.6-1.6-6.5-5.4-6.9-10.5z" fill="currentColor"></path>
+                  <path d="M30.4 17.8c3.8.5 7.8.5 11.6 0" stroke="#293F78" stroke-width="1.1" stroke-linecap="round" opacity="0.55"></path>
+                </g>
+              </svg>
+
+              <a href="lop-hoc.html#dat-lop" class="pottery-table-btn group relative inline-flex items-center justify-center gap-2 rounded-full bg-surface text-primary px-7 py-3 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary active:scale-95">
+                <span data-design-text-token="label-lg">Đặt lớp ngay</span>
+                <svg class="w-4 h-4 transition-transform duration-state-change group-hover:translate-x-1" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 10.2c4-.3 8-.2 11.8 0M11.2 5.4c1.6 1.7 3.1 3.3 4.6 4.8-1.5 1.4-3 3-4.6 4.6"></path>
+                </svg>
+              </a>
+            </div>
+
+            <svg class="w-36 h-11 text-on-primary/75" viewBox="0 0 150 48" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19.5 11.5c4.5-.5 9-.5 13.5 0-.8 2.8-.2 4.8 1.8 7.2 2.8 3.4 3.4 9.5 1.8 17.8-6.8 1-13.8 1-20.6 0-1.6-8.3-1-14.4 1.8-17.8 2-2.4 2.6-4.4 1.7-7.2z"></path>
+              <path d="M57 26.8c10.2-.4 20.4-.4 30.6 0-.4 8.2-6.8 14.5-15.3 14.5-8.5 0-14.9-6.3-15.3-14.5z"></path>
+              <path d="M111 9.5c3.2-.3 6.4-.3 9.6 0-.2 3.2.2 5.8 1.8 8.2 2.4 3.4 3.4 7.8 2.8 18.8-6.4.8-12.8.8-19.2 0-.6-11 .4-15.4 2.8-18.8 1.6-2.4 2-5 2.2-8.2z"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  
+
+
+</body></html>

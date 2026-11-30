@@ -1,0 +1,9 @@
+# Luôn lưu file text dạng LF trong repo để build trên Linux (CI/Cloudflare) ổn định
+* text=auto eol=lf
+
+# Ảnh và file nhị phân: không chuyển đổi
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.ico binary

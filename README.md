@@ -1,7 +1,5 @@
 # Lớp Gió — website tĩnh
 
-[![CI](https://github.com/ngockiem/demo-lop-song/actions/workflows/pages.yml/badge.svg)](https://github.com/ngockiem/demo-lop-song)
-
 Website mẫu giới thiệu studio gốm **Lớp Gió** (Đà Nẵng): 3 trang HTML tĩnh dùng chung Tailwind CSS,
 một tệp JavaScript và một thư mục ảnh. Không framework, không backend — deploy trực tiếp lên
 Cloudflare Pages hoặc GitHub Pages.

@@ -1,104 +1,102 @@
-# Lớp Gió — website tĩnh
+# Lớp Gió — Studio Trải Nghiệm Gốm Độc Lập
 
-Website mẫu giới thiệu studio gốm **Lớp Gió** (Đà Nẵng): 3 trang HTML tĩnh dùng chung Tailwind CSS,
-một tệp JavaScript và một thư mục ảnh. Không framework, không backend — deploy trực tiếp lên
-Cloudflare Pages hoặc GitHub Pages.
+> **Lưu ý quan trọng:** Đây là **trang web mẫu (demo)** — toàn bộ nội dung chỉ mang tính minh họa và là sản phẩm của **[NK làm web](https://nklamweb.com)**.
 
-> **Lưu ý:** toàn bộ nội dung (tên studio, địa chỉ, giá lớp, giảng viên, cảm nhận học viên,
-> form đặt lịch...) là **dữ liệu mẫu để demo**, không phải thông tin thật. Các nút đặt lớp chỉ
-> cuộn tới form trong trang hoặc đóng modal xác nhận; không gửi dữ liệu đi đâu cả.
+- **Tên miền demo:** [https://gom-gio.nklamweb.com](https://gom-gio.nklamweb.com)
 
-Repo: <https://github.com/ngockiem/demo-lop-song.git>
-Live: <https://ngockiem.github.io/demo-lop-song/index.html>
+---
 
-## Các trang
+## Tổng quan dự án
 
-| Tệp | Nội dung |
-| --- | --- |
-| `index.html` | Trang chủ: hero slideshow, lớp học nổi bật, cảm nhận học viên, thư viện ảnh |
-| `lop-hoc.html` | Chương trình học: bộ lọc lớp, 4 thẻ lớp, lịch mở lớp, FAQ, form đặt lịch (`#dat-lop`) |
-| `ve-lop-gio.html` | Về Lớp Gió: câu chuyện, đội ngũ, lịch sử hình thành, chỉ đường |
+**Lớp Gió** là website giới thiệu và đặt lịch trải nghiệm studio gốm thủ công độc lập tại Đà Nẵng, được xây dựng theo phong cách **Organic Artisan Editorial** (giấy kem ấm `#F4E7D6`, xanh men lam đậm `#293F78`, điểm nhấn vàng đất `#C99B45`, sóng cọ vẽ tay và họa tiết gốm mộc).
 
-Ba trang dùng chung header/footer/menu di động; bản desktop và mobile gộp trong một layout
-responsive (breakpoint `md` = 768px). Nút **Đặt lớp** trên header của cả 3 trang dẫn về
-`lop-hoc.html#dat-lop`.
+Toàn bộ giao diện tối ưu hiển thị mượt mà trên cả Desktop và Mobile, sẵn sàng xuất tĩnh (`output: "export"`) để triển khai trực tiếp lên **GitHub Pages**.
 
-## Cấu trúc
+---
 
-```text
-.
-├─ index.html, lop-hoc.html, ve-lop-gio.html   # nội dung trang
-├─ assets/
-│  ├─ css/site.css        # Tailwind đã biên dịch (sinh tự động, đừng sửa tay)
-│  ├─ js/site.js          # toàn bộ hành vi dùng chung
-│  ├─ images/             # ảnh đang dùng: hero WebP, staff WebP, OG, class-*, gallery, map
-│  ├─ source/             # ảnh gốc (~28 MB) để tạo lại WebP bằng npm run images
-│  ├─ NK.svg              # logo trong thanh thông báo đầu trang
-│  └─ favicon.svg
-├─ src/input.css          # CSS nguồn + lớp tiện ích riêng (font-brush, demo-notice, …)
-├─ tailwind.config.js     # token màu / chữ / khoảng cách của design system
-├─ scripts/
-│  ├─ build-images.mjs    # chuyển ảnh gốc trong assets/source/ sang WebP
-│  └─ build-site.mjs      # gom site ra dist/
-├─ _headers               # header cache/bảo mật cho Cloudflare Pages
-├─ lop-gio_design_system.md
-└─ .gitignore             # bỏ node_modules/, dist/, .env*, secrets, file tạm
-```
+## Các trang & tính năng chính
 
-`dist/` là đầu ra deploy và **không** được commit — chỉ cần chạy `npm run build`.
+- **Trang chủ (`/`):**
+  - Hero slideshow toàn màn hình với hiệu ứng **zoom out nhẹ** rồi chuyển cảnh mờ (cross-fade) mượt mà.
+  - 4 thẻ lớp trải nghiệm mở nhanh **modal đặt lịch** đồng bộ dữ liệu.
+  - Dải **Cách tham gia** 4 bước với nét vẽ tay và sóng cọ chuyển động.
+  - Carousel **Cảm nhận học viên** trượt vô hạn không cắt mép thẻ.
+  - Dải ảnh không gian xưởng gốm & Footer sóng cọ.
+- **Về Lớp Gió (`/ve-lop-gio`):**
+  - Câu chuyện studio, thống kê nhanh (`2021`, `4 lớp`, `1–2 món`).
+  - Ảnh tập thể **"Những người bạn đứng lớp"** tối ưu WebP và giới thiệu 4 người hướng dẫn.
+  - Lịch sử hình thành 3 cột mốc & dải sứ mệnh **"Lớp Gió hi vọng"**.
+  - Thư viện ảnh xưởng + thẻ địa chỉ & bản đồ có panel **Xem đường đi** đóng/mở mượt.
+- **Lớp học (`/lop-hoc`):**
+  - **Bộ lọc danh mục** tương tác (`Tất cả (4)`, `Tạo hình cơ bản`, `Trang trí & men`, `Nung lò`) với hiệu ứng chuyển bố cục.
+  - Danh sách chi tiết 4 chương trình học (học phí, thời lượng, số người, nội dung nổi bật).
+  - Lịch mở lớp cuối tuần & **FAQ Accordion** mở/đóng mượt.
+  - Form **Đặt lịch giữ chỗ** đồng bộ trực tiếp với thẻ tóm tắt lớp đang chọn và **custom selectbox** hiện đại.
+- **Thành phần dùng chung:**
+  - Thanh thông báo `.demo-notice` ở trên cùng mọi trang, gắn link **[NK làm web](https://nklamweb.com)** (`target="_blank" rel="noopener noreferrer"`).
+  - Header cố định `sticky top-0` với hiệu ứng hover cọ vẽ và menu di động mượt.
+  - Cuộn chuột mượt bằng **Lenis** (`prefers-reduced-motion` được tôn trọng).
+  - Ảnh định dạng **WebP** tối ưu tải nhanh và hiệu ứng fade-in mượt.
 
-## Bắt đầu
+---
 
-Yêu cầu: Node.js 18+ (khuyến nghị 20).
+## Công nghệ sử dụng
+
+- **Next.js 15** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Motion (`motion/react`)** — chuyển trang, modal, mobile drawer, bộ lọc, accordion, custom selectbox & Hero slider
+- **Lenis** — cuộn chuột mượt
+- **Lucide React** — icon UI
+- **Google Fonts (`next/font/google`):** `Mali`, `Nunito`, `Be Vietnam Pro` (hỗ trợ đầy đủ dấu tiếng Việt)
+
+---
+
+## Chạy dự án trên máy local
+
+Yêu cầu **Node.js 20+** (khuyến nghị Node.js 22):
 
 ```bash
-git clone https://github.com/ngockiem/demo-lop-song.git
-cd demo-lop-song
+# 1. Cài đặt thư viện
 npm install
-npm run build      # biên dịch CSS + gom site vào dist/
+
+# 2. Chạy server phát triển tại http://localhost:3000
+npm run dev
+
+# 3. Kiểm tra TypeScript
+npm run lint
+
+# 4. Build xuất tĩnh cho GitHub Pages (tạo thư mục out/)
+npm run build:gh-pages
 ```
 
-Khi đang chỉnh sửa: chạy `npm run dev` ở một cửa sổ và mở trực tiếp tệp HTML ở thư mục gốc.
-Sau khi sửa HTML nhớ chạy `npm run build` để `dist/` khớp bản mới nhất.
+---
 
-| Lệnh | Mục đích |
-| --- | --- |
-| `npm run build` | build CSS + đóng gói `dist/` |
-| `npm run build:css` | chỉ biên dịch `src/input.css` → `assets/css/site.css` |
-| `npm run dev` | theo dõi và tự build lại CSS khi sửa |
-| `npm run images` | (tuỳ chọn) tạo lại WebP từ `assets/source/` |
+## Triển khai GitHub Pages & cấu hình Cloudflare DNS
 
-## Deploy
+Dự án đã tích hợp sẵn workflow `.github/workflows/deploy.yml`, tự động build và deploy lên GitHub Pages mỗi khi đẩy code lên nhánh `main` (chỉ bật `output: "export"`, `trailingSlash: true` và custom image loader khi `GITHUB_PAGES=true`, không ảnh hưởng chế độ dev/standalone thông thường).
 
-### Cloudflare Pages
+### 1. Bật GitHub Pages trong repository
 
-1. Import repo này trong Cloudflare Pages.
-2. Build command: `npm run build` — Output directory: `dist` — `NODE_VERSION=20`.
-3. `_headers` trong `dist/` áp dụng cache cho `assets/*`.
+1. Vào **Settings → Pages** trên repository GitHub.
+2. Ở mục **Build and deployment → Source**, chọn **GitHub Actions**.
+3. Workflow `.github/workflows/deploy.yml` có sẵn `enablement: true` ở bước `configure-pages`, tự động tạo `out/CNAME` và `out/.nojekyll`.
 
-### GitHub Pages
+### 2. Cấu hình DNS trên Cloudflare
 
-1. Vào **Settings → Pages → Build and deployment**, chọn **GitHub Actions**.
-2. Workflow có sẵn tại `.github/workflows/pages.yml`: build bằng `npm run build` rồi publish `dist/`.
-3. Sau khi chạy xong, site public tại `https://ngockiem.github.io/demo-lop-song/`.
+Tạo bản ghi DNS cho tên miền con `gom-gio.nklamweb.com`:
 
-## Ghi chú biên tập
+| Type | Name | Target | Proxy status |
+|------|------|--------|--------------|
+| `CNAME` | `gom-gio` | `<ten-github-cua-ban>.github.io` | **DNS only (tắt Proxy / mây xám)** |
 
-- **Màu / chữ / khoảng cách:** khai báo trong `tailwind.config.js` (token lấy từ
-  `lop-gio_design_system.md`). Sửa token ở đó thay vì giá trị rải rác trong HTML.
-- **Hiệu ứng & thành phần lặp:** `.font-brush`, `.stoneware-surface`, `.clay-card`, `.clay-edge`,
-  `.brush-edge`, `.hero-slide`, `.hero-features`, `.pottery-table-btn`, `.demo-notice` nằm trong
-  `src/input.css`.
-- **Hành vi:** menu di động, modal đặt lớp, slideshow hero, bộ lọc lớp, form đặt lịch, FAQ,
-  bảng chỉ đường nằm trong `assets/js/site.js`, gắn qua `onclick` trong HTML.
-- **Ảnh:** ảnh đang dùng nằm trong `assets/images/`; ảnh gốc dung lượng lớn để regenerate nằm
-  riêng trong `assets/source/` (**không** bị chép vào `dist/`).
-- **Thanh thông báo đầu trang:** markup `.demo-notice` có mặt ở cả 3 trang; sửa nội dung thì sửa
-  ở cả 3 file HTML.
-- **Không dùng Tailwind CDN:** CSS đã được purge theo HTML/JS nên `site.css` chỉ chứa lớp dùng tới.
+> **Lưu ý:**
+> - File `CNAME` và `public/CNAME` chỉ chứa tên miền thuần `gom-gio.nklamweb.com` (không có tiền tố `https://` vì GitHub Pages yêu cầu tên miền thuần để xác thực SSL).
+> - Khi trỏ DNS lần đầu, hãy **tắt Proxy (DNS only)** trên Cloudflare để GitHub xác thực tên miền và cấp chứng chỉ SSL thành công.
+> - Sau khi xác thực xong, quay lại **Settings → Pages**, điền `gom-gio.nklamweb.com` vào ô **Custom domain** và bật **Enforce HTTPS**.
 
-## Bảo mật / dữ liệu nhạy cảm
+---
 
-Repo này **không chứa** API key, token, mật khẩu, email/số điện thoại thật hay đường dẫn máy cục bộ.
-Nếu sau này thêm form gửi dữ liệu hoặc khoá dịch vụ, đặt giá trị trong `.env` (đã bị `.gitignore`
-loại trừ) hoặc GitHub Secrets — tuyệt đối không ghi thẳng vào HTML/JS.
+## Tác giả & Bản quyền mẫu
+
+Đây là **trang web mẫu (demo)** được phát triển bởi **[NK làm web](https://nklamweb.com)**. Nội dung studio, lịch học, hình ảnh và thông tin liên hệ trên trang đều chỉ dùng cho mục đích trình diễn giao diện.

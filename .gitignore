@@ -1,6 +1,9 @@
 # Dependencies & build output
 node_modules/
 dist/
+.next/
+out/
+next-env.d.ts
 
 # Local environment / secrets (không bao giờ commit)
 .env
